@@ -1,23 +1,286 @@
 @{
-    ViewData["Title"] = "Desafios Disponíveis";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-4">
-    <h1 class="display-5 text-center mb-4">🏆 Desafios Disponíveis</h1>
 
-    <div class="row">
-        @foreach (var desafio in ViewBag.Desafios)
-        {
-            <div class="col-md-3 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">@desafio.Nome</h5>
-                        <p class="card-text text-muted">@desafio.Descricao</p>
-                        <span class="badge bg-primary">@desafio.Categoria</span>
-                        <p class="mt-2 fw-bold">🏅 @desafio.Pontuacao pts</p>
-                    </div>
-                </div>
-            </div>
-        }
+<section class="dashboard-header">
+
+    <div>
+
+        <span class="dashboard-tag">
+            PAINEL DE CONTROLE
+        </span>
+
+
+        <h1>
+            Bem-vindo ao seu
+            <span>Dashboard</span>
+        </h1>
+
+
+        <p>
+            Acompanhe seus projetos, equipes,
+            desafios e evolução dentro da plataforma.
+        </p>
+
     </div>
+
+</section>
+
+
+
+
+
+<section class="container">
+
+
+    <div class="dashboard-cards">
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-number">
+                12
+            </div>
+
+            <h3>
+                Projetos
+            </h3>
+
+            <p>
+                Projetos cadastrados na plataforma.
+            </p>
+
+        </div>
+
+
+
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-number">
+                5
+            </div>
+
+            <h3>
+                Equipes
+            </h3>
+
+            <p>
+                Equipes participando de projetos.
+            </p>
+
+        </div>
+
+
+
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-number">
+                320
+            </div>
+
+            <h3>
+                Pontos
+            </h3>
+
+            <p>
+                Pontuação acumulada.
+            </p>
+
+        </div>
+
+
+
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-number">
+                8º
+            </div>
+
+            <h3>
+                Ranking
+            </h3>
+
+            <p>
+                Sua posição atual.
+            </p>
+
+        </div>
+
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="container dashboard-content">
+
+
+<div class="dashboard-box">
+
+
+    <div class="box-header">
+
+        <h2>
+            Projetos recentes
+        </h2>
+
+
+        <a class="btn btn-outline-pink">
+            Ver todos
+        </a>
+
+    </div>
+
+
+
+
+    <div class="project-list">
+
+
+        <div class="project-item">
+
+            <div>
+
+                <h3>
+                    Sistema de Acessibilidade
+                </h3>
+
+                <p>
+                    Projeto voltado para inclusão
+                    e tecnologia.
+                </p>
+
+            </div>
+
+
+            <span>
+                Em andamento
+            </span>
+
+
+        </div>
+
+
+
+
+
+        <div class="project-item">
+
+            <div>
+
+                <h3>
+                    Plataforma Educacional
+                </h3>
+
+                <p>
+                    Solução para facilitar aprendizagem.
+                </p>
+
+            </div>
+
+
+            <span>
+                Finalizado
+            </span>
+
+
+        </div>
+
+
+
+    </div>
+
+
 </div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="container">
+
+
+<div class="quick-actions">
+
+
+<h2>
+Ações rápidas
+</h2>
+
+
+
+<div class="actions-grid">
+
+
+<a class="action-card">
+
+<h3>
+Criar projeto
+</h3>
+
+<p>
+Comece uma nova ideia.
+</p>
+
+</a>
+
+
+
+
+
+<a class="action-card">
+
+<h3>
+Criar equipe
+</h3>
+
+<p>
+Monte um grupo colaborativo.
+</p>
+
+</a>
+
+
+
+
+
+<a class="action-card">
+
+<h3>
+Participar de desafios
+</h3>
+
+<p>
+Explore novas oportunidades.
+</p>
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>

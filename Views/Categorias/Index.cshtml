@@ -1,66 +1,137 @@
 @model IEnumerable<TechChallenge.Categoria>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categorias";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Nova Categoria</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cor)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativa)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataCadastro)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                <span style="color:@item.Cor">@item.Cor</span>
-            </td>
-            <td>
-                @if(item.Ativa)
-                {
-                    <span class="badge bg-success">Ativo</span>
-                }
-                else
-                {
-                    <span class="badge bg-secondary">Inativo</span>
-                }
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataCadastro)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+
+<section class="page-header">
+
+
+    <span class="page-tag">
+        ORGANIZAÇÃO DE PROJETOS
+    </span>
+
+
+    <h1>
+        Categorias
+    </h1>
+
+
+    <p>
+        Organize projetos por áreas de conhecimento
+        e facilite a navegação dentro da plataforma.
+    </p>
+
+
+</section>
+
+
+
+
+
+<section class="container">
+
+
+<div class="page-actions">
+
+
+    <div>
+
+        <h2>
+            Categorias cadastradas
+        </h2>
+
+
+        <p>
+            Gerencie as áreas utilizadas para classificar projetos.
+        </p>
+
+
+    </div>
+
+
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        Nova categoria
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="category-grid">
+
+
+@foreach (var item in Model)
+{
+
+
+<div class="category-card">
+
+
+    <div class="category-icon">
+
+        @item.Nome.Substring(0,1)
+
+    </div>
+
+
+
+    <h3>
+        @item.Nome
+    </h3>
+
+
+
+    <p>
+        @item.Descricao
+    </p>
+
+
+
+    <div class="category-actions">
+
+
+        <a asp-action="Edit"
+           asp-route-id="@item.Id"
+           class="btn btn-primary">
+
+            Editar
+
+        </a>
+
+
+
+        <a asp-action="Details"
+           asp-route-id="@item.Id"
+           class="btn btn-outline-pink">
+
+            Detalhes
+
+        </a>
+
+
+    </div>
+
+
+
+</div>
+
+
 }
-    </tbody>
-</table>
+
+
+</div>
+
+
+</section>

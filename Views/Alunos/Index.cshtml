@@ -1,65 +1,248 @@
 @model IEnumerable<TechChallenge.Aluno>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Alunos";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Email)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Telefone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataNascimento)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataCadastro)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativo)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Telefone)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataNascimento)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataCadastro)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Ativo)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+<section class="page-header">
+
+    <span class="page-tag">
+        GESTÃO DE ESTUDANTES
+    </span>
+
+
+    <h1>
+        Alunos
+    </h1>
+
+
+    <p>
+        Gerencie os estudantes cadastrados na plataforma,
+        acompanhe informações e organize participantes dos projetos.
+    </p>
+
+
+</section>
+
+
+
+
+<section class="container">
+
+
+<div class="page-actions">
+
+
+    <div>
+
+        <h2>
+            Lista de alunos
+        </h2>
+
+
+        <p>
+            Visualize todos os estudantes cadastrados.
+        </p>
+
+
+    </div>
+
+
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        Cadastrar aluno
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+<div class="table-card">
+
+
+<table class="table align-middle">
+
+
+<thead>
+
+<tr>
+
+<th>
+Nome
+</th>
+
+
+<th>
+Email
+</th>
+
+
+<th>
+Telefone
+</th>
+
+
+<th>
+Nascimento
+</th>
+
+
+<th>
+Cadastro
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Ações
+</th>
+
+
+</tr>
+
+</thead>
+
+
+
+
+<tbody>
+
+
+@foreach (var item in Model)
+{
+
+<tr>
+
+
+<td>
+<strong>
+@Html.DisplayFor(modelItem => item.Nome)
+</strong>
+</td>
+
+
+
+<td>
+@Html.DisplayFor(modelItem => item.Email)
+</td>
+
+
+
+
+<td>
+@Html.DisplayFor(modelItem => item.Telefone)
+</td>
+
+
+
+
+<td>
+@Html.DisplayFor(modelItem => item.DataNascimento)
+</td>
+
+
+
+
+<td>
+@Html.DisplayFor(modelItem => item.DataCadastro)
+</td>
+
+
+
+
+<td>
+
+
+@if(item.Ativo)
+{
+
+<span class="status-active">
+Ativo
+</span>
+
 }
-    </tbody>
+else
+{
+
+<span class="status-inactive">
+Inativo
+</span>
+
+}
+
+
+</td>
+
+
+
+
+
+<td>
+
+
+<div class="table-buttons">
+
+
+<a asp-action="Edit"
+   asp-route-id="@item.Id"
+   class="btn btn-sm btn-primary">
+
+Editar
+
+</a>
+
+
+
+<a asp-action="Details"
+   asp-route-id="@item.Id"
+   class="btn btn-sm btn-outline-pink">
+
+Detalhes
+
+</a>
+
+
+
+<a asp-action="Delete"
+   asp-route-id="@item.Id"
+   class="btn btn-sm btn-danger">
+
+Excluir
+
+</a>
+
+
+</div>
+
+
+</td>
+
+
+
+</tr>
+
+}
+
+
+</tbody>
+
+
 </table>
+
+
+</div>
+
+
+</section>

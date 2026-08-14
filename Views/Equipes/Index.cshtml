@@ -1,53 +1,183 @@
-@model IEnumerable<TechChallenge.Models.Equipe>
+ @model IEnumerable<TechChallenge.Models.Equipe>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Equipes";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataCriacao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativa)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataCriacao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Ativa)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+<section class="page-header">
+
+    <span class="page-tag">
+        COLABORAÇÃO E PROJETOS
+    </span>
+
+
+    <h1>
+        Equipes
+    </h1>
+
+
+    <p>
+        Gerencie equipes de estudantes, acompanhe grupos
+        colaborativos e organize participantes dos projetos.
+    </p>
+
+
+</section>
+
+
+
+
+
+<section class="container">
+
+
+<div class="page-actions">
+
+
+    <div>
+
+        <h2>
+            Equipes cadastradas
+        </h2>
+
+
+        <p>
+            Visualize e organize os grupos existentes na plataforma.
+        </p>
+
+
+    </div>
+
+
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        Nova equipe
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="team-grid">
+
+
+@foreach (var item in Model)
+{
+
+
+<div class="team-card">
+
+
+    <div class="team-icon">
+
+        @item.Nome.Substring(0,1)
+
+    </div>
+
+
+
+
+    <h3>
+        @item.Nome
+    </h3>
+
+
+
+
+    <p class="team-description">
+
+        @item.Descricao
+
+    </p>
+
+
+
+
+    <div class="team-date">
+
+
+        <span>
+            Criada em:
+        </span>
+
+
+        @item.DataCriacao.ToString("dd/MM/yyyy")
+
+
+    </div>
+
+
+
+
+
+    <div class="team-status">
+
+
+    @if(item.Ativa)
+    {
+
+        <span class="status-active">
+            Equipe ativa
+        </span>
+
+    }
+    else
+    {
+
+        <span class="status-inactive">
+            Equipe inativa
+        </span>
+
+    }
+
+
+    </div>
+
+
+
+
+
+    <div class="team-actions">
+
+
+        <a asp-action="Edit"
+           asp-route-id="@item.Id"
+           class="btn btn-primary">
+
+            Editar
+
+        </a>
+
+
+
+        <a asp-action="Details"
+           asp-route-id="@item.Id"
+           class="btn btn-outline-pink">
+
+            Detalhes
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
 }
-    </tbody>
-</table>
+
+
+</div>
+
+
+</section>

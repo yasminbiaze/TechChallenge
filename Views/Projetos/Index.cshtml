@@ -1,77 +1,258 @@
 @model IEnumerable<TechChallenge.Models.Projeto>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Projetos";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataInicio)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataFim)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Pontuacao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Professor)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Categoria)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Equipe)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataInicio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataFim)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Pontuacao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Professor.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Categoria.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Equipe.Nome)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+<section class="page-header">
+
+    <span class="page-tag">
+        INOVAÇÃO ESTUDANTIL
+    </span>
+
+
+    <h1>
+        Projetos
+    </h1>
+
+
+    <p>
+        Explore projetos desenvolvidos por estudantes,
+        acompanhe equipes, categorias e resultados.
+    </p>
+
+</section>
+
+
+
+
+<section class="container">
+
+
+<div class="page-actions">
+
+
+    <div>
+
+        <h2>
+            Projetos cadastrados
+        </h2>
+
+
+        <p>
+            Gerencie e acompanhe as ideias desenvolvidas na plataforma.
+        </p>
+
+
+    </div>
+
+
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        Novo projeto
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="project-grid">
+
+
+@foreach (var item in Model)
+{
+
+
+<div class="project-card">
+
+
+
+    <div class="project-top">
+
+
+        <div class="project-icon">
+
+            @(item.Nome != null 
+                ? item.Nome.Substring(0,1).ToUpper() 
+                : "P")
+
+        </div>
+
+
+
+        <span class="project-score">
+
+            @item.Pontuacao pts
+
+        </span>
+
+
+    </div>
+
+
+
+
+
+    <h3>
+        @item.Nome
+    </h3>
+
+
+
+
+    <p class="project-description">
+
+        @item.Descricao
+
+    </p>
+
+
+
+
+
+
+
+    <div class="project-info">
+
+
+        <div>
+
+            <span>
+                Professor
+            </span>
+
+            <p>
+                @(item.Professor != null 
+                    ? item.Professor.Email 
+                    : "Não informado")
+            </p>
+
+        </div>
+
+
+
+
+
+        <div>
+
+            <span>
+                Categoria
+            </span>
+
+            <p>
+                @(item.Categoria != null 
+                    ? item.Categoria.Nome 
+                    : "Não informado")
+            </p>
+
+        </div>
+
+
+
+
+
+        <div>
+
+            <span>
+                Equipe
+            </span>
+
+            <p>
+                @(item.Equipe != null 
+                    ? item.Equipe.Nome 
+                    : "Não informado")
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+    <div class="project-date">
+
+
+        <span>
+            Período do projeto
+        </span>
+
+
+        <p>
+
+            @item.DataInicio
+
+            até
+
+            @item.DataFim
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+
+
+    <div class="project-actions">
+
+
+        <a asp-action="Edit"
+           asp-route-id="@item.Id"
+           class="btn btn-primary">
+
+            Editar
+
+        </a>
+
+
+
+        <a asp-action="Details"
+           asp-route-id="@item.Id"
+           class="btn btn-outline-pink">
+
+            Detalhes
+
+        </a>
+
+
+
+        <a asp-action="Delete"
+           asp-route-id="@item.Id"
+           class="btn btn-danger">
+
+            Excluir
+
+        </a>
+
+
+    </div>
+
+
+
+</div>
+
+
 }
-    </tbody>
-</table>
+
+
+</div>
+
+
+</section>
